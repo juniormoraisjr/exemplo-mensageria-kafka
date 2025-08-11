@@ -1,0 +1,34 @@
+server:
+  port: 8082
+
+# Configurações do Spring Boot
+spring:
+  application:
+    name: mensageria-kafka
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.trusted.packages: br.com.exemplo.mensageria.kafka.model.*
+    consumer:
+      group-id: email-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: br.com.exemplo.mensageria.kafka.model.*
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: br.com.exemplo.mensageria.kafka.model.ProcessedEmail
+
+# Message Topic
+kafka:
+  topic:
+    name: emails
+
+# Logging
+logging:
+  level:
+    org.springframework.kafka: INFO
+    br.com.exemplo.mensageria: DEBUG
